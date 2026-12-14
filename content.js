@@ -19,13 +19,17 @@ window.SITE_CONTENT = {
   meta: {
     browser_tab_title: "The Gray Man — A Musical in Three Hurricanes",
     search_description:
-      "THE GRAY MAN, a new musical written by Eric Sorrels. A musical in three hurricanes.",
+      "THE GRAY MAN, a new musical written by Eric Sorrels. A musical in three hurricanes. Premiering January 7–10, 2027 at the Clarence Brown Lab Theatre in Knoxville, Tennessee.",
   },
 
   /* ---- Menu at the top of the page ------------------------------------ */
   // Keep these short: all five have to sit on one line across a phone.
   // The last one leaves this page for the album's own page.
+  //
+  // "tickets" is a sixth, shown first, and only on computers and tablets
+  // while tickets are on sale — see "premiere" below. A phone has no room.
   nav: {
+    tickets: "Tickets",
     about: "About",
     music: "Music",
     news: "Journey",
@@ -44,6 +48,52 @@ window.SITE_CONTENT = {
 
     tagline: "A Musical in Three Hurricanes",
     scroll_cue: "Enter",
+  },
+
+  /* ---- The premiere: tickets ---------------------------------------------
+     Shown in four places, all from this one block:
+       • on the opening screen, under the tagline, with a Get Tickets button;
+       • its own section straight after the opening screen, with every
+         performance listed;
+       • "Tickets" in the menu (on computers and tablets — a phone's menu
+         has no room for a sixth word, and the button on the opening
+         screen is the first thing a phone sees anyway);
+       • a Get Tickets link on the Landfall card in The Journey.
+
+     "url" is the ticket page. Emptying it ("") takes all four away.
+
+     "last_day" is the date of the final performance, written
+     year-month-day. The day after it, all four disappear by themselves,
+     so the site never goes on selling a show that has closed.
+     ----------------------------------------------------------------------- */
+  premiere: {
+    url: "https://givebutter.com/2027-new-play-festival",
+    last_day: "2027-01-10",
+
+    // On the opening screen. The bar | starts a new line.
+    hero_line: "The Premiere · Knoxville, Tennessee|January 7–10, 2027",
+
+    // The words on every ticket button.
+    button: "Get Tickets",
+
+    // The section itself.
+    label: "The Premiere",
+    heading: "First Landfall: Knoxville, Tennessee",
+    intro: "*The Gray Man* comes ashore for four performances at the Clarence Brown Lab Theatre, as part of the Tennessee Stage Company New Play Festival.",
+
+    // One line per performance, in order. Add, remove or change freely.
+    performances: [
+      { day: "Thursday", date: "January 7", time: "7:30 PM" },
+      { day: "Friday", date: "January 8", time: "7:30 PM" },
+      { day: "Saturday", date: "January 9", time: "7:30 PM" },
+      { day: "Sunday", date: "January 10", time: "3:00 PM" },
+    ],
+
+    // The bar | starts a new line.
+    venue: "Clarence Brown Lab Theatre|Knoxville, Tennessee",
+
+    // Under the button — how to pick a performance on the ticket page.
+    how_to: "Press Get Tickets, then scroll down to the performance you want — or choose the All-Access Pass.",
   },
 
   /* ---- About the Show --------------------------------------------------- */
@@ -331,9 +381,12 @@ window.SITE_CONTENT = {
         strength: 5,
         events: [
           {
-            date: "January 2027",
+            date: "January 7–10, 2027",
             place: "35.9°N 83.9°W — Knoxville, TN",
             text: "*The Gray Man* makes landfall in Knoxville, Tennessee, presented in partnership with the Clarence Brown Theatre (LORT) and the Tennessee Stage Company New Play Festival.",
+            // Puts the premiere's Get Tickets button on this card while
+            // tickets are on sale (address and words from "premiere").
+            tickets: true,
           },
         ],
       },

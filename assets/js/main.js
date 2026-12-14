@@ -23,6 +23,16 @@
     return probe.innerHTML.replace(/\*([^*]+)\*/g, '<em class="show-title">$1</em>');
   }
 
+  // True once the day after the premiere's last performance has come,
+  // by the visitor's own calendar. last_day is written 2027-01-10; with
+  // none written, or one that cannot be read, nothing is put away.
+  // storm-track.js carries a copy of this — change one, change both.
+  function premierePast(lastDay) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(lastDay || '');
+    if (!m) return false;
+    return new Date() >= new Date(+m[1], +m[2] - 1, +m[3] + 1);
+  }
+
   function lookup(path) {
     return path.split('.').reduce(function (obj, key) {
       return obj == null ? undefined : obj[key];
@@ -457,6 +467,48 @@
       var subButton = subForm.querySelector('.subscribe__button');
       if (subInput && sub.placeholder) subInput.setAttribute('placeholder', sub.placeholder);
       if (subButton && sub.button) subButton.textContent = sub.button;
+    }
+
+    // The premiere — the opening screen's line and button, its own
+    // section, and Tickets in the menu. All hidden in the markup and
+    // shown only while there is a ticket address and the last
+    // performance has not yet passed, so the site never sells a show
+    // that has closed. (The Journey's landfall card asks the same
+    // question for itself, in storm-track.js.)
+    var premiere = C.premiere;
+    if (premiere && premiere.url && !premierePast(premiere.last_day)) {
+      ['heroTickets', 'premiereTickets'].forEach(function (id) {
+        var link = document.getElementById(id);
+        if (link) link.href = premiere.url;
+      });
+
+      var dates = document.getElementById('premiereDates');
+      if (dates) {
+        (premiere.performances || []).forEach(function (show) {
+          var item = document.createElement('li');
+          item.className = 'premiere__show';
+          [['premiere__day', show.day], ['premiere__date', show.date],
+           ['premiere__time', show.time]].forEach(function (pair) {
+            if (!pair[1]) return;
+            var span = document.createElement('span');
+            span.className = pair[0];
+            span.innerHTML = format(pair[1]);
+            item.appendChild(span);
+          });
+          dates.appendChild(item);
+        });
+        if (!dates.children.length) dates.remove();
+      }
+
+      ['heroPremiere', 'premiere', 'navTickets'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.hidden = false;
+      });
+
+      // The opening screen's Enter now leads into the premiere, which
+      // sits between it and the weather.
+      var cue = document.getElementById('heroCue');
+      if (cue) cue.setAttribute('href', '#premiere');
     }
 
     // Buy-early-access button — appears only once a shop address exists,

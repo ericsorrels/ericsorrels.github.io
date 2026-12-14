@@ -34,6 +34,17 @@
     return probe.innerHTML.replace(/\*([^*]+)\*/g, '<em class="show-title">$1</em>');
   }
 
+  // The premiere's tickets, for a card marked  tickets: true . Only
+  // while there is an address and the last performance has not passed.
+  // premierePast() is a copy of main.js's — change one, change both.
+  function premierePast(lastDay) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(lastDay || '');
+    if (!m) return false;
+    return new Date() >= new Date(+m[1], +m[2] - 1, +m[3] + 1);
+  }
+  var P = C.premiere;
+  var tickets = (P && P.url && !premierePast(P.last_day)) ? P : null;
+
   /* ------------------------------------------------------------------
      Colors — taken from the site's own tokens so the palette stays
      canonical. The track warms from pencil gray toward storm red as
@@ -221,6 +232,15 @@
         text.className = 'advisory__text';
         text.innerHTML = format(ev.text);
         card.appendChild(text);
+      }
+      if (ev.tickets && tickets) {
+        var buy = document.createElement('a');
+        buy.className = 'advisory__tickets';
+        buy.href = tickets.url;
+        buy.target = '_blank';
+        buy.rel = 'noopener';
+        buy.innerHTML = format(tickets.button || 'Get Tickets');
+        card.appendChild(buy);
       }
       if (strength === 5 && N.landfall_stamp) {
         var stamp = document.createElement('span');

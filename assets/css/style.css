@@ -255,6 +255,47 @@ img {
   animation: fade-in 1.6s ease-out 1.1s forwards;
 }
 
+/* The premiere, on the opening screen: where and when, then the one
+   button. It sits in the dark water at the foot of the photograph, so
+   it takes the tagline's paper and shadow, and the same filled button
+   the album is sold with. Fades in just after the tagline.
+
+   While it shows, the tagline gives up most of the air beneath it, so
+   the opening screen grows as little as possible and Enter stays on a
+   phone's first screen. A browser without :has() keeps the old air and
+   is simply a little taller. */
+.hero:has(.hero__premiere:not([hidden])) .hero__tagline {
+  margin-bottom: 3.2vh;
+  padding-top: 8vh;
+}
+
+.hero__premiere {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 0 5vh;
+  opacity: 0;
+  animation: fade-in 1.6s ease-out 1.35s forwards;
+}
+
+.hero__premiere-line {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.6rem, 1.05vw, 0.74rem);
+  line-height: 2.1;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--paper);
+  /* A shade deeper than the tagline's: this is the line that has to be
+     read, and it crosses the brightest of the foam. */
+  text-shadow: 0 1px 14px rgba(27, 26, 23, 0.9), 0 0 4px rgba(27, 26, 23, 0.75);
+  margin: 0 0 1.5em;
+  text-wrap: balance;
+}
+
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -332,6 +373,17 @@ img {
   color: var(--ink);
 }
 
+/* Tickets, first in the menu while the premiere is on sale. Full ink
+   where the others are soft, so it is the one the eye lands on, and
+   underlined from below the way the site's other quiet calls to go
+   somewhere are. Put away entirely on a phone — see below. */
+.site-nav .site-nav__tickets {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.5em;
+  text-decoration-color: rgba(27, 26, 23, 0.35);
+}
+
 /* Five items on a phone. Four fitted at the site's full tracking; the
    fifth, EARLY ACCESS, is as long as two of the others together, and
    at 375px it broke onto a second line with the row running from one
@@ -360,6 +412,12 @@ img {
     font-size: 0.56rem;
     letter-spacing: 0.16em;
     white-space: nowrap;
+  }
+
+  /* Five words fill a phone's menu edge to edge; a sixth will not fit.
+     The opening screen's Get Tickets is the first thing a phone sees. */
+  .site-nav .site-nav__tickets {
+    display: none;
   }
 }
 
@@ -439,6 +497,7 @@ img {
    Representation — run larger than the rest of the .section-label family
    (Pawleys Island's dateline, and every label on the access page). */
 #about .section-label,
+#premiere .section-label,
 #music .section-label,
 #news .section-label,
 #contact .section-label {
@@ -1199,6 +1258,132 @@ img {
   padding: 0.35em 0.7em 0.3em;
   background: var(--paper);
   opacity: 0.9;
+}
+
+/* Get Tickets on the landfall card, while the premiere is on sale.
+   Filled ink on the card's paper — the album's button turned over for
+   a light ground — and tall enough for a thumb. */
+.advisory__tickets {
+  display: inline-block;
+  margin-top: 1.5em;
+  padding: 1.6em 2.4em;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.advisory__tickets:hover,
+.advisory__tickets:focus-visible {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* The premiere — its own section, straight after the opening screen.
+   Laid out like the weather below it: a heading, then readings ruled
+   in a row — here the four performances — then the one button. */
+
+.premiere__heading {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin: 0 0 1.6em;
+  text-wrap: balance;
+}
+
+.premiere__intro {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 2;
+  letter-spacing: 0.02em;
+  color: var(--paper-dim);
+  max-width: 34em;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+.premiere__dates {
+  list-style: none;
+  padding: 0;
+  margin: 3em 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.premiere__show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7em;
+  padding: 1.4em 0.6em 1.5em;
+  border-top: 1px solid rgba(237, 232, 221, 0.12);
+}
+
+.premiere__day {
+  font-family: var(--font-body);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--gray-mid);
+}
+
+.premiere__date {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.premiere__time {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+
+.premiere__venue {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  line-height: 2;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  margin: 2.4em 0 0;
+}
+
+.premiere__cta {
+  margin-top: 2.4em;
+}
+
+/* How to choose a performance on the ticket page. Sentence case, like
+   the small print under the album's button: it is an instruction, and
+   has to be read rather than admired. */
+.premiere__how {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--gray-mid);
+  max-width: 30em;
+  margin: 1.6em auto 0;
+  text-wrap: balance;
 }
 
 /* Pawleys Island weather — read as an instrument panel: a large
@@ -3732,7 +3917,7 @@ html.stage-open .stage .lyrics {
 
 @media (prefers-reduced-motion: reduce) {
   .hero__fog { animation: none; }
-  .hero__byline, .hero__title, .hero__tagline, .hero__scroll-cue {
+  .hero__byline, .hero__title, .hero__tagline, .hero__premiere, .hero__scroll-cue {
     animation: none;
     opacity: 1;
   }

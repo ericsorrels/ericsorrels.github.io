@@ -165,6 +165,10 @@ don't "fix" it. (He changed "News" to "Journey" himself on 3 October 2026,
 so that one now does match; the key in `content.js` is still `nav.news`
 and the section's id is still `#news`, which is not worth churning.)
 
+**A sixth, Tickets, sits first on computers and tablets while the
+premiere is on sale** — see The premiere, near the end. It is hidden on
+a phone for the reason given two paragraphs down.
+
 **The menu has a fifth item, Early Access, and it is the one that leaves
 the page** — it goes to `access.html`. Added 3 October 2026 with the
 line under the buy button (see below). It sits last, after Contact, the
@@ -3402,6 +3406,52 @@ Eric's**, on a phone or browser once the links are in.
 of Weather Chatter (2004)** with its clip and waveform file
 (`assets/teaser/`, removed from the repo). The album page's thank-you
 still asks people to pre-save; flagged to Eric and left alone.
+
+## The premiere: tickets on the main page (14 December 2026)
+
+`?v=97`, at Eric's asking: the premiere at the **Clarence Brown Lab
+Theatre, Knoxville**, in the Tennessee Stage Company New Play Festival
+— **Thursday–Saturday 7–9 January 2027 at 7:30 PM, Sunday 10 January
+at 3:00 PM**. Tickets at `givebutter.com/2027-new-play-festival`,
+where a buyer presses Buy Tickets and scrolls to a performance, or
+takes the All-Access Pass. The page cannot be linked to one
+performance, so every button goes to that one address.
+
+**One block drives four places — `content.js → premiere`:**
+
+- **The opening screen**: a two-line where-and-when under the tagline
+  and a Get Tickets button (`#heroPremiere`, the album's
+  `.cta__button`). While it shows, the tagline gives up some of its air
+  (`.hero:has(.hero__premiere:not([hidden]))`) so the hero grows only
+  ~40px and Enter stays on a phone's first screen. Measured: button
+  bottom 700 of 812 at 375; 549 of 568 at 320; 709 of 800 at 1280.
+- **`#premiere`, its own ink section between the hero and the
+  weather** — label, heading, intro, the four performances as ruled
+  cells (built by main.js from `premiere.performances`; four across on
+  a computer, two by two on a phone), the venue, the button, and how to
+  choose on the ticket page. **Enter on the hero points here** while it
+  shows (`#heroCue`), and at `#weather` otherwise.
+- **Tickets, first in the menu — computers and tablets only.** Five
+  words fill a phone's menu edge to edge, so it is `display: none` at
+  ≤520px. Measured one row with six from 521 up (27px gaps at 532).
+  Full ink and underlined, so it is the one the eye lands on.
+- **Get Tickets on the Journey's landfall card**, for any event with
+  `tickets: true`; storm-track.js builds it (`.advisory__tickets`,
+  44px). The card's date became "January 7–10, 2027".
+
+**It all puts itself away the day after `last_day`** (2027-01-10), by
+the visitor's own calendar — `premierePast()`, a copy in main.js and
+in storm-track.js, kept identical (checked). Tested: shown through
+23:00 on the 10th, hidden from midnight; a missing or mistyped date
+leaves it showing rather than hiding it. Emptying `url` hides all four.
+Everything is `hidden` in the markup, so with JavaScript off none of
+it appears.
+
+**Not automatic, and needing a hand after the run:** the link-preview
+tags in `index.html` (`description`, `og:description`,
+`twitter:description`) and `meta.search_description` all say
+"Premiering January 7–10, 2027 … tickets on sale now". Those are
+literal text; change them back after 10 January.
 
 ## Where things stand (7 November 2026)
 
