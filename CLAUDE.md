@@ -3439,6 +3439,16 @@ performance, so every button goes to that one address.
   `tickets: true`; storm-track.js builds it (`.advisory__tickets`,
   44px). The card's date became "January 7–10, 2027".
 
+**Eric's wording, `?v=98` the same day**: the label and the hero's
+first line read **Developmental Premiere** (not "The Premiere" — it is
+the show's first fully staged production, and Eric's own word for it);
+the intro says it "will appear in its first fully staged production";
+the how-to says "Click Buy Tickets", which is the button's name on
+Givebutter's page, not ours. The hero line is three lines
+(Developmental Premiere / Knoxville, Tennessee / dates) because the
+longer first line broke unevenly in two. Button bottom 549 of 568 at
+320, 611 of 667 at 375, 731 of 800 at 1280.
+
 **It all puts itself away the day after `last_day`** (2027-01-10), by
 the visitor's own calendar — `premierePast()`, a copy in main.js and
 in storm-track.js, kept identical (checked). Tested: shown through

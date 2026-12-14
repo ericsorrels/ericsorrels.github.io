@@ -71,15 +71,15 @@ window.SITE_CONTENT = {
     last_day: "2027-01-10",
 
     // On the opening screen. The bar | starts a new line.
-    hero_line: "The Premiere · Knoxville, Tennessee|January 7–10, 2027",
+    hero_line: "Developmental Premiere|Knoxville, Tennessee|January 7–10, 2027",
 
     // The words on every ticket button.
     button: "Get Tickets",
 
     // The section itself.
-    label: "The Premiere",
+    label: "Developmental Premiere",
     heading: "First Landfall: Knoxville, Tennessee",
-    intro: "*The Gray Man* comes ashore for four performances at the Clarence Brown Lab Theatre, as part of the Tennessee Stage Company New Play Festival.",
+    intro: "*The Gray Man* will appear in its first fully staged production for four performances at the Clarence Brown Lab Theatre, as part of the Tennessee Stage Company New Play Festival.",
 
     // One line per performance, in order. Add, remove or change freely.
     performances: [
@@ -93,7 +93,7 @@ window.SITE_CONTENT = {
     venue: "Clarence Brown Lab Theatre|Knoxville, Tennessee",
 
     // Under the button — how to pick a performance on the ticket page.
-    how_to: "Press Get Tickets, then scroll down to the performance you want — or choose the All-Access Pass.",
+    how_to: "Click Buy Tickets, then scroll down to the performance you want — or choose the All-Access Pass.",
   },
 
   /* ---- About the Show --------------------------------------------------- */
